@@ -1,27 +1,17 @@
-# Minecraft rd-132211 for Kindle Colorsoft
+# Theamyestone KPM repo
 
-Minecraft rd-132211 running full-screen on a jailbroken Kindle Colorsoft, with touch controls. The Linux image, Java, X11 and the game are all in one package.
+KPM package repo for KindleCraft. Hosted with GitHub Pages.
 
-## Install with KPM
+## Use
 
     kpm add-repo https://theamyestone.github.io/repo/kpm/manifest.v2.json
     kpm update
-    kpm -y install minecraft
+    kpm -y install kindlecraft
 
-Then open **Minecraft** from the Kindle Library.
-
-## One-file installer
-
-`minecraft.sh` contains the package. Run it on the Kindle as root:
-
-    sh minecraft.sh
+Then open **KindleCraft** from the Kindle Library.
 
 ## Links
 
-- KPM repo: https://theamyestone.github.io/repo/kpm/manifest.v2.json
-- Package: https://theamyestone.github.io/repo/kpm/packages/minecraft/artifacts/minecraft_1.0.0_kindlehf.kpkg
-
-## Needs
-
-- Jailbroken Kindle Colorsoft with KPM
-- WiFi and about 2 GB free on `/mnt/us`
+- Manifest: https://theamyestone.github.io/repo/kpm/manifest.v2.json
+- Package: https://theamyestone.github.io/repo/kpm/packages/kindlecraft/artifacts/kindlecraft_1.0.0_kindlehf.kpkg
+- Project repo: https://github.com/Theamyestone/kindlecraft
