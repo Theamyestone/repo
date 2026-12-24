@@ -3,7 +3,7 @@ name: Join Linux image parts
 on:
   push:
     paths:
-      - 'parts/**'
+      - 'build-image-trigger'
 
 permissions:
   contents: write
