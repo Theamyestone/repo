@@ -6,7 +6,7 @@ KindleCraft packages for Kindle.
 
 Manifest: `kpm/manifest.v2.json`
 
-Packages:
+Packages (version beta-1.0):
 
 - `kindlecraft` (KindleCraft) — the interactive installer. It checks your Kindle, patches the game for it, and asks you to copy 2 files from a PC over USB.
 - `kindlecraft-standalone` (KindleCraft Standalone) — downloads the 2 ready-made files over WiFi, patches the game for your Kindle and sets up.
