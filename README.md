@@ -1,23 +1,25 @@
 # Theamyestone repo
 
-KindleCraft packages for Kindle Colorsoft.
+KindleCraft packages for Kindle.
 
 ## KPM repository
 
 Manifest: `kpm/manifest.v2.json`
 
-Package: `kindlecraft-standalone` (KindleCraft Standalone)
+Packages:
 
-One-file installer: `kindlecraft-standalone.sh`
+- `kindlecraft` (KindleCraft) — the interactive installer. It checks your Kindle, patches the game for it, and asks you to copy 2 files from a PC over USB.
+- `kindlecraft-standalone` (KindleCraft Standalone) — downloads the 2 ready-made files over WiFi, patches the game for your Kindle and sets up.
 
-## USB files
+One-file installer for `kindlecraft`: `kindlecraft.sh`
 
-The setup wizard asks you to copy these 2 files to the Kindle with a USB cable:
+## Tested Kindle
 
-- `files/rd-132211.jar` → `minecraft` folder on the Kindle
-- `files/linux.ext3.zst` → top folder of the Kindle drive
+- Kindle Colorsoft
 
-Links:
+Other Kindles show: `KindleCraft hasn't been tested for your Kindle. Continue? [Y] Yes [N] No`
+
+## Ready-made files
 
 - https://theamyestone.github.io/repo/files/rd-132211.jar
 - https://theamyestone.github.io/repo/files/linux.ext3.zst
