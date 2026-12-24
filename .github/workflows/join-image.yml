@@ -1,0 +1,26 @@
+name: Join Linux image parts
+
+on:
+  push:
+    paths:
+      - 'parts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts into files/linux.ext3.zst
+        run: |
+          mkdir -p files
+          cat parts/linux.ext3.zst.part-* > files/linux.ext3.zst
+          ls -l files/linux.ext3.zst
+          sha256sum files/linux.ext3.zst
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/linux.ext3.zst
+          git commit -m "Build linux.ext3.zst from parts" || echo "nothing to commit"
+          git push
