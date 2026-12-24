@@ -1,4 +1,4 @@
-name: Join Linux image parts
+name: Build Linux image file
 
 on:
   push:
@@ -9,18 +9,31 @@ permissions:
   contents: write
 
 jobs:
-  join:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Join parts into files/linux.ext3.zst
+      - name: Extract linux.ext3.gz from old installer and compress with zstd
         run: |
+          set -e
+          curl -fsSL -o /tmp/old-kc.sh https://raw.githubusercontent.com/Theamyestone/kindlecraft/ae4936c/kindlecraft.sh
+          ls -l /tmp/old-kc.sh
+          N=$(grep -an '^__KP_PAYLOAD__$' /tmp/old-kc.sh | head -n1 | cut -d: -f1)
+          OFF=$(head -n "$N" /tmp/old-kc.sh | wc -c)
+          tail -c +$((OFF + 1)) /tmp/old-kc.sh > /tmp/old.kpkg
+          rm -f /tmp/old-kc.sh
+          mkdir -p /tmp/oldpkg
+          tar -xzf /tmp/old.kpkg -C /tmp/oldpkg files/linux.ext3.gz
+          rm -f /tmp/old.kpkg
+          ls -l /tmp/oldpkg/files/linux.ext3.gz
+          echo "91e0f62e9b7256e279197bb4a50a879c  /tmp/oldpkg/files/linux.ext3.gz" | md5sum -c -
           mkdir -p files
-          cat parts/linux.ext3.zst.part-* > files/linux.ext3.zst
+          gzip -dc /tmp/oldpkg/files/linux.ext3.gz | zstd -19 -T0 -q -c > files/linux.ext3.zst
+          rm -rf /tmp/oldpkg
           ls -l files/linux.ext3.zst
-          sha256sum files/linux.ext3.zst
+          zstd -t files/linux.ext3.zst
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add files/linux.ext3.zst
-          git commit -m "Build linux.ext3.zst from parts" || echo "nothing to commit"
+          git commit -m "Build linux.ext3.zst from old installer image"
           git push
